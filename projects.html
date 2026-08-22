@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Sadia Fatima</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7; --secondary: #fd79a8; --accent: #00cec9; --dark: #2d3436;
+            --light: #f8f9fa; --card-bg: #ffffff; --text-primary: #2d3436; --text-secondary: #636e72;
+            --border-color: #e0e0e0; --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.12);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --nav-bg: rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] {
+            --primary: #a29bfe; --secondary: #fd79a8; --accent: #00cec9; --dark: #f8f9fa;
+            --light: #1a1a2e; --card-bg: #16213e; --text-primary: #f8f9fa; --text-secondary: #a0a0a0;
+            --border-color: #2a2a4a; --shadow-soft: 0 10px 40px rgba(0,0,0,0.3);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.4); --nav-bg: rgba(15,15,35,0.95);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--text-primary); overflow-x: hidden; transition: background 0.5s ease, color 0.5s ease; }
+        .theme-toggle { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; border-radius: 50%; background: var(--gradient-1); border: none; color: white; font-size: 1.3rem; cursor: pointer; z-index: 1001; box-shadow: var(--shadow-hover); transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+        .theme-toggle i { transition: transform 0.5s ease; }
+        [data-theme="dark"] .theme-toggle i { transform: rotate(360deg); }
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; background: var(--nav-bg); backdrop-filter: blur(20px); box-shadow: var(--shadow-soft); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-primary); font-weight: 500; font-size: 0.95rem; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-1); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after { width: 100%; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+        .page-header { padding: 140px 5% 60px; text-align: center; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); transition: background 0.5s ease; }
+        [data-theme="dark"] .page-header { background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%); }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+        .page-header p { color: var(--text-secondary); font-size: 1.1rem; }
+        .projects { padding: 80px 5%; background: var(--card-bg); }
+        .projects-container { max-width: 1200px; margin: 0 auto; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 35px; }
+        .project-card { background: var(--light); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-soft); transition: all 0.5s ease; position: relative; }
+        .project-card:hover { transform: translateY(-15px); box-shadow: var(--shadow-hover); }
+        .project-image { width: 100%; height: 220px; position: relative; overflow: hidden; }
+        .project-image-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+        .project-image-bg::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; background: linear-gradient(to top, var(--light), transparent); }
+
+        /* Unique gradients for each project */
+        .project-card:nth-child(1) .project-image-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .project-card:nth-child(2) .project-image-bg { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .project-card:nth-child(3) .project-image-bg { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .project-card:nth-child(4) .project-image-bg { background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); }
+        .project-card:nth-child(5) .project-image-bg { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .project-card:nth-child(6) .project-image-bg { background: linear-gradient(135deg, #fc5c7d 0%, #6a82fb 100%); }
+        .project-card:nth-child(7) .project-image-bg { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); }
+        .project-card:nth-child(8) .project-image-bg { background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%); }
+        .project-card:nth-child(9) .project-image-bg { background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%); }
+        .project-card:nth-child(10) .project-image-bg { background: linear-gradient(135deg, #1cb5e0 0%, #000046 100%); }
+
+        .project-image-bg i { color: rgba(255,255,255,0.3); z-index: 1; }
+        .project-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; gap: 20px; opacity: 0; transition: opacity 0.4s ease; }
+        .project-card:hover .project-overlay { opacity: 1; }
+        .project-link { width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: var(--dark); font-size: 1.1rem; text-decoration: none; transform: translateY(20px); transition: all 0.4s ease; }
+        .project-card:hover .project-link { transform: translateY(0); }
+        .project-link:hover { background: var(--primary); color: white; }
+        .project-content { padding: 25px 30px 30px; }
+        .project-content h3 { font-size: 1.4rem; margin-bottom: 12px; color: var(--text-primary); }
+        .project-content p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 18px; }
+        .project-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .project-tech span { padding: 5px 14px; background: var(--card-bg); border-radius: 50px; font-size: 0.8rem; font-weight: 500; color: var(--text-primary); }
+        .project-stats { display: flex; gap: 25px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+        .project-stat { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-secondary); }
+        .project-stat i { color: var(--primary); }
+        footer { background: var(--dark); color: white; padding: 40px 5%; text-align: center; }
+        footer p { color: #b2bec3; font-size: 0.95rem; }
+        footer .heart { color: var(--secondary); animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; width: 100%; height: calc(100vh - 70px); background: var(--nav-bg); flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: right 0.4s; }
+            .nav-links.active { right: 0; } .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2.2rem; } .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    <nav>
+        <div class="logo">Sadia Fatima</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills & Education</a></li>
+            <li><a href="art.html">My Art</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <div class="page-header">
+        <h1>My Projects</h1>
+        <p>A showcase of my recent work and creative experiments</p>
+    </div>
+
+   <section class="projects">
+    <div class="projects-container">
+        <div class="projects-grid">
+
+            <!-- Project 1: My-Websites -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-globe"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/My-Websites-with-Responsive-Design/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>My-Websites</h3>
+                    <p>A personal portfolio and multi-page website builder showcasing modern web design principles, smooth animations, and responsive layouts.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-code-branch"></i><span>5+ Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-mobile-alt"></i><span>Fully Responsive</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Travel & Tourism Website -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-plane-departure"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Travel-and-Tourism-websites-with-CSS/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Travel & Tourism Website</h3>
+                    <p>An immersive travel booking platform featuring destination guides, package listings, interactive itineraries, and a visually stunning gallery.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-map-marked-alt"></i><span>10+ Destinations</span></div>
+                        <div class="project-stat"><i class="fas fa-images"></i><span>Gallery & Booking</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Food Website -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-utensils"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Food-websites-with-Respoonsive--design/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Food Website</h3>
+                    <p>A mouth-watering restaurant and food delivery platform with an elegant menu display, online ordering flow, and reservation system.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-concierge-bell"></i><span>Menu & Ordering</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>Reservations</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Car Showroom Website -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-car"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Car-Websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Car Showroom Website</h3>
+                    <p>Designed a modern, fully responsive car dealership website with 4 interconnected pages: Home, About, Cars, and Contact. Features include a featured cars gallery with hover animations, detailed specifications table, and a functional contact form with JavaScript validation.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-car"></i><span>4 Cars</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: Book Store Websites -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-book-open"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Book-Store-websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Book Store Websites</h3>
+                    <p>Built a cozy book store website with 4 pages: Home, Categories, Best Sellers, and Contact. Features pink-themed design, book listings, ratings table, and order form.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-book-open"></i><span>4 Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 7: Restaurant Website -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-utensils"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Restaurant-Websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Restaurant Website</h3>
+                    <p>Built a restaurant website with 4 pages: Home, Menu, Reservations, and Contact. Features food gallery, pricing menu, reservation form, and customer reviews.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-utensils"></i><span>4 Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 8: E-commerce Website -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/E-commerce-Websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>E-commerce Website</h3>
+                    <p>Developed a fully responsive e-commerce website with 4 pages: Home, Products, Cart, and Checkout. Features product listings, shopping cart functionality, and secure checkout process.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-shopping-cart"></i><span>4 Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 9: Art Gallery Websites -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-palette"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Art-Gallery-Websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Art Gallery Websites</h3>
+                    <p>Designed an art gallery with 4 pages: Home, Artists, Exhibitions, and Contact. Features artwork showcase, artist bios, and virtual exhibition.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-palette"></i><span>4 Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 10: Real-time Weather App -->
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-image-bg"><i class="fas fa-cloud-sun"></i></div>
+                    <div class="project-overlay">
+                        <a href="https://sadia-fatima709.github.io/Weather-Websites/" class="project-link" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" class="project-link" title="View Code"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>Real-time Weather App</h3>
+                    <p>Designed a real-time weather app with 4 pages: Home, Forecast, Maps, and Contact. Features current weather information, hourly forecasts, and interactive maps.</p>
+                    <div class="project-tech"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive</span></div>
+                    <div class="project-stats">
+                        <div class="project-stat"><i class="fas fa-cloud-sun"></i><span>4 Pages</span></div>
+                        <div class="project-stat"><i class="fas fa-calendar-check"></i><span>2026</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <p>Made with <i class="fas fa-heart heart"></i> by Sadia Fatima &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme); }
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); updateThemeIcon(newTheme);
+        });
+        function updateThemeIcon(theme) { if (theme === 'dark') { themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); } else { themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon'); } }
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>

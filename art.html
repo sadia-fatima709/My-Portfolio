@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Art Gallery | Sadia Fatima</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7; --secondary: #fd79a8; --accent: #00cec9; --dark: #2d3436;
+            --light: #f8f9fa; --card-bg: #ffffff; --text-primary: #2d3436; --text-secondary: #636e72;
+            --border-color: #e0e0e0; --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.12);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --nav-bg: rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] {
+            --primary: #a29bfe; --secondary: #fd79a8; --accent: #00cec9; --dark: #f8f9fa;
+            --light: #1a1a2e; --card-bg: #16213e; --text-primary: #f8f9fa; --text-secondary: #a0a0a0;
+            --border-color: #2a2a4a; --shadow-soft: 0 10px 40px rgba(0,0,0,0.3);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.4); --nav-bg: rgba(15,15,35,0.95);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--text-primary); overflow-x: hidden; transition: background 0.5s ease, color 0.5s ease; }
+        .theme-toggle { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; border-radius: 50%; background: var(--gradient-1); border: none; color: white; font-size: 1.3rem; cursor: pointer; z-index: 1001; box-shadow: var(--shadow-hover); transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+        .theme-toggle i { transition: transform 0.5s ease; }
+        [data-theme="dark"] .theme-toggle i { transform: rotate(360deg); }
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; background: var(--nav-bg); backdrop-filter: blur(20px); box-shadow: var(--shadow-soft); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-primary); font-weight: 500; font-size: 0.95rem; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-1); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after { width: 100%; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+        .page-header { padding: 140px 5% 60px; text-align: center; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); transition: background 0.5s ease; }
+        [data-theme="dark"] .page-header { background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%); }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+        .page-header p { color: var(--text-secondary); font-size: 1.1rem; }
+        .gallery { padding: 80px 5%; background: var(--card-bg); }
+        .gallery-container { max-width: 1200px; margin: 0 auto; }
+        .gallery-intro { text-align: center; max-width: 700px; margin: 0 auto 50px; }
+        .gallery-intro p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; }
+        .youtube-promo { text-align: center; margin-bottom: 50px; padding: 30px; background: var(--light); border-radius: 20px; box-shadow: var(--shadow-soft); }
+        .youtube-promo h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text-primary); margin-bottom: 10px; }
+        .youtube-promo p { color: var(--text-secondary); margin-bottom: 20px; }
+        .youtube-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); color: white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 8px 25px rgba(255,0,0,0.3); }
+        .youtube-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255,0,0,0.4); }
+
+        /* === EQUAL WIDTH & HEIGHT LANDSCAPE GRID (16:9) === */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .art-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.5s ease;
+            position: relative;
+            aspect-ratio: 16 / 9;
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .art-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .art-card:hover .art-image {
+            transform: scale(1.08);
+        }
+
+        .art-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+        }
+
+        .art-card:hover .art-overlay {
+            opacity: 1;
+        }
+
+        .art-overlay h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        .art-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.2s;
+        }
+
+        .art-card:hover .art-overlay h4,
+        .art-card:hover .art-overlay p {
+            transform: translateY(0);
+        }
+
+        /* Art badge - positioned at bottom-right corner */
+        .art-badge {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: inline-block;
+            padding: 5px 14px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Featured card - same 16:9 ratio but spans 2 columns */
+        .art-card.featured {
+            grid-column: span 2;
+            aspect-ratio: 16 / 9;
+        }
+
+        footer { background: var(--dark); color: white; padding: 40px 5%; text-align: center; }
+        footer p { color: #b2bec3; font-size: 0.95rem; }
+        footer .heart { color: var(--secondary); animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+
+        @media (max-width: 992px) {
+            .art-card.featured { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; width: 100%; height: calc(100vh - 70px); background: var(--nav-bg); flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: right 0.4s; }
+            .nav-links.active { right: 0; } .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2.2rem; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
+            .art-card.featured { grid-column: span 1; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid { grid-template-columns: 1fr; gap: 15px; }
+            .art-card { border-radius: 16px; }
+        }
+    </style>
+
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    <nav>
+        <div class="logo">Sadia Fatima</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills & Education</a></li>
+            <li><a href="art.html" class="active">My Art</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <div class="page-header">
+        <h1>My Art Gallery</h1>
+        <p>Where pencil meets passion — my sketching portfolio</p>
+    </div>
+
+    <section class="gallery">
+        <div class="gallery-container">
+            <div class="gallery-intro">
+                <p>Sketching is more than a hobby for me — it's a way of seeing the world. From my own village scenery sketches to intricate mandalas and majestic landscapes, every stroke tells a story.</p>
+            </div>
+            <div class="youtube-promo">
+                <h3><i class="fab fa-youtube" style="color: #ff0000;"></i> Arts by Sadia Fatima</h3>
+                <p>Watch my art come to life! Subscribe to my YouTube channel for sketching tutorials, time-lapse videos, and behind-the-scenes of my creative process.</p>
+                <a href="https://youtube.com/@sadiafatima_205.?si=j68amWtOozbjvkA0" target="_blank" class="youtube-btn"><i class="fab fa-youtube"></i> Subscribe on YouTube</a>
+            </div>
+            <div class="gallery-grid">
+                <div class="art-card featured">
+                    <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/5e1f78c143ab4e3f39f7d461ed72ba3d2d829d07.jpg" alt="Taj Mahal Pencil Sketch" class="art-image" loading="lazy">
+                    <span class="art-badge">Architecture</span>
+                    <div class="art-overlay"><h4>Taj Mahal — Architectural Wonder</h4><p>Detailed pencil sketch capturing the grandeur of India's iconic monument</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.magnific.com/85b6972436f6c331f96809c065aa6c9e59bdc971.jpg" alt="Lotus Mandala Art" class="art-image" loading="lazy">
+                    <span class="art-badge">Mandala Art</span>
+                    <div class="art-overlay"><h4>Lotus Mandala</h4><p>Intricate hand-drawn mandala with lotus flower centerpiece</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.etsystatic.com/7b772363f5e91ac1609ec7af283f55c66361075f.jpg" alt="Mountain Landscape Sketch" class="art-image" loading="lazy">
+                    <span class="art-badge">Nature Art</span>
+                    <div class="art-overlay"><h4>Mountain Ridge</h4><p>Graphite pencil landscape capturing nature's raw beauty</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="sketch.png" alt="My Scenery Sketch - Village Riverside" class="art-image" loading="lazy">
+                    <span class="art-badge">My Artwork</span>
+                    <div class="art-overlay"><h4>Village Riverside Scenery</h4><p>My original pencil sketch of a peaceful village by the river</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn11.bigcommerce.com/5224105eb013a3525ce90617a17373082c1fe2ab.jpg" alt="Intricate Mandala Lotus Art" class="art-image" loading="lazy">
+                    <span class="art-badge">Mandala Art</span>
+                    <div class="art-overlay"><h4>Intricate Lotus Mandala</h4><p>Detailed shading and pattern work on traditional mandala design</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="https://kimi-web-img.moonshot.cn/img/shinzoo.com/0509d43d4cf0c19877be9b97955a6f59a9d2abe1.jpg" alt="Minimalist Mountain Landscape" class="art-image" loading="lazy">
+                    <span class="art-badge">Landscape</span>
+                    <div class="art-overlay"><h4>Minimalist Mountain</h4><p>Clean, elegant landscape with pine trees and mountain path</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="rose.png" alt="Realistic Rose Pencil Sketch" class="art-image" loading="lazy">
+                    <span class="art-badge">Flower Art</span>
+                    <div class="art-overlay"><h4>Realistic Rose</h4><p>Hyper-realistic pencil sketch of a blooming rose with intricate petal details</p></div>
+                </div>
+                <div class="art-card">
+                    <img src="Butterfly.png" alt="Realistic Butterfly Pencil Sketch" class="art-image" loading="lazy">
+                    <span class="art-badge">Butterfly Art</span>
+                    <div class="art-overlay"><h4>Realistic Butterfly</h4><p>Hyper-realistic pencil sketch of a butterfly with intricate wing details</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with <i class="fas fa-heart heart"></i> by Sadia Fatima &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme); }
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); updateThemeIcon(newTheme);
+        });
+        function updateThemeIcon(theme) { if (theme === 'dark') { themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); } else { themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon'); } }
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Education | Sadia Fatima</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7; --secondary: #fd79a8; --accent: #00cec9; --dark: #2d3436;
+            --light: #f8f9fa; --card-bg: #ffffff; --text-primary: #2d3436; --text-secondary: #636e72;
+            --border-color: #e0e0e0; --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.12);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --nav-bg: rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] {
+            --primary: #a29bfe; --secondary: #fd79a8; --accent: #00cec9; --dark: #f8f9fa;
+            --light: #1a1a2e; --card-bg: #16213e; --text-primary: #f8f9fa; --text-secondary: #a0a0a0;
+            --border-color: #2a2a4a; --shadow-soft: 0 10px 40px rgba(0,0,0,0.3);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.4); --nav-bg: rgba(15,15,35,0.95);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--text-primary); overflow-x: hidden; transition: background 0.5s ease, color 0.5s ease; }
+        .theme-toggle { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; border-radius: 50%; background: var(--gradient-1); border: none; color: white; font-size: 1.3rem; cursor: pointer; z-index: 1001; box-shadow: var(--shadow-hover); transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+        .theme-toggle i { transition: transform 0.5s ease; }
+        [data-theme="dark"] .theme-toggle i { transform: rotate(360deg); }
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; background: var(--nav-bg); backdrop-filter: blur(20px); box-shadow: var(--shadow-soft); }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-primary); font-weight: 500; font-size: 0.95rem; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-1); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a.active { color: var(--primary); }
+        .nav-links a.active::after { width: 100%; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+        .page-header { padding: 140px 5% 60px; text-align: center; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); transition: background 0.5s ease; }
+        [data-theme="dark"] .page-header { background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%); }
+        .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+        .page-header p { color: var(--text-secondary); font-size: 1.1rem; }
+        .skills-section { padding: 80px 5%; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); transition: background 0.5s ease; }
+        [data-theme="dark"] .skills-section { background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%); }
+        .skills-container { max-width: 1200px; margin: 0 auto; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .skill-card { background: var(--card-bg); border-radius: 20px; padding: 35px; box-shadow: var(--shadow-soft); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .skill-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: var(--gradient-1); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .skill-card:hover::before { transform: scaleX(1); }
+        .skill-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .skill-icon { width: 65px; height: 65px; display: flex; align-items: center; justify-content: center; background: rgba(108,92,231,0.1); border-radius: 15px; margin-bottom: 20px; font-size: 1.8rem; color: var(--primary); }
+        .skill-card h3 { font-size: 1.3rem; margin-bottom: 15px; color: var(--text-primary); }
+        .skill-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .skill-tag { padding: 6px 16px; background: var(--light); border-radius: 50px; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); transition: all 0.3s; }
+        .skill-tag:hover { background: var(--primary); color: white; }
+        .skill-bar-container { margin-top: 15px; }
+        .skill-bar { height: 8px; background: var(--border-color); border-radius: 10px; overflow: hidden; }
+        .skill-bar-fill { height: 100%; border-radius: 10px; background: var(--gradient-1); transition: width 1.5s ease; }
+        .skill-bar-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; font-weight: 500; color: var(--text-primary); }
+
+        /* ===== CERTIFICATION CARDS STYLING - SAME PURPLE THEME ===== */
+        .certification-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .certification-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        .certification-card:hover::before {
+            transform: scaleX(1);
+        }
+        .certification-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .certification-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(108,92,231,0.1);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        .certification-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        .certification-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .certification-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .certification-tag {
+            padding: 6px 16px;
+            background: var(--light);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        .certification-tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .certification-bar-container {
+            margin-top: 15px;
+        }
+        .certification-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .certification-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--gradient-1);
+            transition: width 1.5s ease;
+        }
+        .certification-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .education-section { padding: 80px 5%; background: var(--card-bg); }
+        .education-container { max-width: 1200px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; margin-bottom: 50px; color: var(--text-primary); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--gradient-1); margin: 15px auto 0; border-radius: 2px; }
+        .education-card { background: var(--light); border-radius: 20px; padding: 40px; display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; box-shadow: var(--shadow-soft); transition: all 0.3s; }
+        .education-card:hover { box-shadow: var(--shadow-hover); }
+        .education-icon { width: 100px; height: 100px; background: var(--gradient-2); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; }
+        .education-content h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--text-primary); }
+        .education-content .degree { font-size: 1.1rem; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+        .education-content .edu-details { color: var(--text-secondary); line-height: 1.7; }
+        .education-content .status-badge { display: inline-block; padding: 5px 15px; background: rgba(0,206,201,0.1); color: var(--accent); border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+
+        /* ===== CERTIFICATIONS SECTION - STORY CARD STYLE ===== */
+        .certifications-section { padding: 80px 5%; background: var(--light); }
+        .certifications-container { max-width: 900px; margin: 0 auto; }
+        .certifications-container .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; text-align: center; margin-bottom: 40px; color: var(--text-primary); }
+        .certifications-container .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--gradient-1); margin: 15px auto 0; border-radius: 2px; }
+        .story-card { background: var(--card-bg); border-radius: 20px; padding: 35px; margin-bottom: 25px; box-shadow: var(--shadow-soft); transition: all 0.3s; }
+        .story-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .story-card h3 { font-size: 1.3rem; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+        .story-card h3 i { font-size: 1.5rem; }
+        .story-card p { color: var(--text-secondary); line-height: 1.8; }
+
+        footer { background: var(--dark); color: white; padding: 40px 5%; text-align: center; }
+        footer p { color: #b2bec3; font-size: 0.95rem; }
+        footer .heart { color: var(--secondary); animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+        @media (max-width: 992px) { .education-card { grid-template-columns: 1fr; text-align: center; } .education-icon { margin: 0 auto; } }
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; width: 100%; height: calc(100vh - 70px); background: var(--nav-bg); flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: right 0.4s; }
+            .nav-links.active { right: 0; } .menu-toggle { display: block; }
+            .page-header h1 { font-size: 2.2rem; } .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    <nav>
+        <div class="logo">Sadia Fatima</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html" class="active">Skills & Education</a></li>
+            <li><a href="art.html">My Art</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Skills & Education</h1>
+        <p>The tools and knowledge I bring to every project</p>
+    </div>
+
+    <section class="skills-section">
+        <div class="skills-container">
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Frontend Development</h3>
+                    <p>Building responsive, interactive, and performant web applications with modern technologies and best practices.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">React</span><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Responsive Design</span>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar-label"><span>Proficiency</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-bar-fill" style="width:90%;"></div></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>Creating intuitive user interfaces and seamless user experiences that blend aesthetics with functionality.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Figma</span><span class="skill-tag">Prototyping</span><span class="skill-tag">Wireframing</span><span class="skill-tag">User Research</span>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar-label"><span>Proficiency</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-bar-fill" style="width:85%;"></div></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-pencil-alt"></i></div>
+                    <h3>Sketching & Visual Art</h3>
+                    <p>Expert-level sketching skills that bring a unique artistic perspective to digital design and creative projects.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Portrait Sketching</span><span class="skill-tag">Digital Art</span><span class="skill-tag">Illustration</span><span class="skill-tag">Concept Art</span>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar-label"><span>Proficiency</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-bar-fill" style="width:95%;"></div></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Problem Solving</h3>
+                    <p>Analytical thinking and creative problem-solving abilities honed through coding challenges and real-world projects.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Algorithms</span><span class="skill-tag">Data Structures</span><span class="skill-tag">Debugging</span><span class="skill-tag">Optimization</span>
+                    </div>
+                    <div class="skill-bar-container">
+                        <div class="skill-bar-label"><span>Proficiency</span><span>88%</span></div>
+                        <div class="skill-bar"><div class="skill-bar-fill" style="width:88%;"></div></div>
+                    </div>
+                </div>
+                  <!-- Cybersecurity Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Introduction to Cybersecurity</h3>
+                    <p>Learned fundamental cybersecurity concepts, network security principles, threat identification, and protection strategies from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">Network Security</span>
+                        <span class="certification-tag">Threat Detection</span>
+                        <span class="certification-tag">Risk Management</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>85%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:85%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- HTML5 Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5 Fundamentals</h3>
+                    <p>Mastered semantic HTML5 structure, forms, accessibility standards, and modern web document architecture from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">Semantic HTML</span>
+                        <span class="certification-tag">Forms</span>
+                        <span class="certification-tag">Accessibility</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>95%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:95%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- CSS3 Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fab fa-css3-alt"></i></div>
+                    <h3>CSS3 Styling & Layout</h3>
+                    <p>Proficient in Flexbox, Grid, animations, responsive design, and advanced CSS styling techniques from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">Flexbox</span>
+                        <span class="certification-tag">Grid</span>
+                        <span class="certification-tag">Animations</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>92%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:92%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- JavaScript Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript Programming</h3>
+                    <p>Covered ES6+ features, DOM manipulation, event handling, asynchronous programming, and interactive web development from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">ES6+</span>
+                        <span class="certification-tag">DOM</span>
+                        <span class="certification-tag">Async/Await</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>88%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:88%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Python Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python Programming</h3>
+                    <p>Built strong foundation in Python syntax, data structures, OOP concepts, and scripting fundamentals from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">OOP</span>
+                        <span class="certification-tag">Data Structures</span>
+                        <span class="certification-tag">Scripting</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>80%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:80%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- AI & ML Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fas fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Explored AI fundamentals, machine learning algorithms, neural networks, and real-world AI applications from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">ML Algorithms</span>
+                        <span class="certification-tag">Neural Networks</span>
+                        <span class="certification-tag">Deep Learning</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>75%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:75%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Modern AI Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Introduction to Modern AI</h3>
+                    <p>Gained insights into modern AI technologies, generative AI, large language models, and ethical AI practices from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">Generative AI</span>
+                        <span class="certification-tag">LLMs</span>
+                        <span class="certification-tag">Ethical AI</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>78%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:78%;"></div></div>
+                    </div>
+                </div>
+
+                <!-- Defense Analyst Card -->
+                <div class="certification-card">
+                    <div class="certification-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Cybersecurity Defense Analyst</h3>
+                    <p>Trained in security operations, threat detection, incident response, vulnerability assessment, and defensive strategies from Cisco Networking Academy.</p>
+                    <div class="certification-tags">
+                        <span class="certification-tag">SOC</span>
+                        <span class="certification-tag">Incident Response</span>
+                        <span class="certification-tag">Vulnerability</span>
+                    </div>
+                    <div class="certification-bar-container">
+                        <div class="certification-bar-label"><span>Proficiency</span><span>82%</span></div>
+                        <div class="certification-bar"><div class="certification-bar-fill" style="width:82%;"></div></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="education-section">
+        <div class="education-container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-card">
+                <div class="education-icon"><i class="fas fa-university"></i></div>
+                <div class="education-content">
+                    <h3>Bachelor of Computer Science</h3>
+                    <p class="degree">Computer Science Degree</p>
+                    <p class="edu-details">Completed my degree in Computer Science with a strong foundation in programming, data structures, algorithms, and software engineering principles. Graduated with a passion for frontend development and creative technology.</p>
+                    <span class="status-badge"><i class="fas fa-check-circle"></i> Degree Completed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>Made with <i class="fas fa-heart heart"></i> by Sadia Fatima &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme); }
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); updateThemeIcon(newTheme);
+        });
+        function updateThemeIcon(theme) { if (theme === 'dark') { themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); } else { themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon'); } }
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>

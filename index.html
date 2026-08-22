@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sadia Fatima | Frontend Developer & Creative Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6c5ce7; --secondary: #fd79a8; --accent: #00cec9; --dark: #2d3436;
+            --light: #f8f9fa; --card-bg: #ffffff; --text-primary: #2d3436; --text-secondary: #636e72;
+            --border-color: #e0e0e0; --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.12);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --nav-bg: rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] {
+            --primary: #a29bfe; --secondary: #fd79a8; --accent: #00cec9; --dark: #f8f9fa;
+            --light: #1a1a2e; --card-bg: #16213e; --text-primary: #f8f9fa; --text-secondary: #a0a0a0;
+            --border-color: #2a2a4a; --shadow-soft: 0 10px 40px rgba(0,0,0,0.3);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.4); --nav-bg: rgba(15,15,35,0.95);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: var(--text-primary); overflow-x: hidden; transition: background 0.5s ease, color 0.5s ease; }
+        .theme-toggle { position: fixed; bottom: 30px; right: 30px; width: 55px; height: 55px; border-radius: 50%; background: var(--gradient-1); border: none; color: white; font-size: 1.3rem; cursor: pointer; z-index: 1001; box-shadow: var(--shadow-hover); transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; }
+        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+        .theme-toggle i { transition: transform 0.5s ease; }
+        [data-theme="dark"] .theme-toggle i { transform: rotate(360deg); }
+        nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; transition: all 0.4s ease; }
+        nav.scrolled { background: var(--nav-bg); backdrop-filter: blur(20px); box-shadow: var(--shadow-soft); padding: 15px 5%; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-primary); font-weight: 500; font-size: 0.95rem; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gradient-1); transition: width 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-primary); }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); overflow: hidden; transition: background 0.5s ease; }
+        [data-theme="dark"] .hero { background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%); }
+        .hero-bg-shapes { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+        .shape { position: absolute; border-radius: 50%; opacity: 0.1; }
+        .shape-1 { width: 400px; height: 400px; background: var(--primary); top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+        .shape-2 { width: 300px; height: 300px; background: var(--secondary); bottom: -50px; left: -50px; animation: float 10s ease-in-out infinite reverse; }
+        .shape-3 { width: 200px; height: 200px; background: var(--accent); top: 50%; left: 30%; animation: float 12s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-30px) rotate(10deg);} }
+        .hero-content { text-align: center; z-index: 1; padding: 0 20px; max-width: 900px; }
+        .hero-badge { display: inline-block; padding: 8px 25px; background: rgba(108,92,231,0.1); border: 1px solid rgba(108,92,231,0.3); border-radius: 50px; color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-bottom: 25px; animation: fadeInDown 1s ease; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; margin-bottom: 15px; line-height: 1.1; animation: fadeInUp 1s ease 0.2s both; color: var(--text-primary); }
+        .hero h1 span { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 30px; font-weight: 400; animation: fadeInUp 1s ease 0.4s both; }
+        .hero-desc { font-size: 1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 35px; line-height: 1.8; animation: fadeInUp 1s ease 0.6s both; }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; animation: fadeInUp 1s ease 0.8s both; flex-wrap: wrap; }
+        .btn { padding: 14px 35px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-primary { background: var(--gradient-1); color: white; box-shadow: 0 10px 30px rgba(108,92,231,0.3); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(108,92,231,0.4); }
+        .btn-outline { background: transparent; color: var(--text-primary); border: 2px solid var(--border-color); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-3px); }
+        .btn-youtube { background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); color: white; box-shadow: 0 10px 30px rgba(255,0,0,0.3); }
+        .btn-youtube:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(255,0,0,0.4); }
+        .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; }
+        .scroll-indicator i { font-size: 1.5rem; color: var(--primary); }
+        @keyframes bounce { 0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0);} 40%{transform:translateX(-50%) translateY(-15px);} 60%{transform:translateX(-50%) translateY(-8px);} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes fadeInDown { from{opacity:0;transform:translateY(-30px);} to{opacity:1;transform:translateY(0);} }
+
+        /* ===== CERTIFICATIONS SECTION ===== */
+        .certifications { padding: 80px 5%; background: var(--card-bg); }
+        .certifications-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; color: var(--text-primary); }
+        .section-header p { color: var(--text-secondary); font-size: 1.1rem; }
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .cert-card { background: var(--light); border-radius: 20px; padding: 30px; text-align: center; transition: all 0.4s ease; box-shadow: var(--shadow-soft); position: relative; overflow: hidden; }
+        .cert-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .cert-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--gradient-1); }
+        .cert-card:nth-child(1)::before { background: linear-gradient(90deg, #049fd9, #00bceb); }
+        .cert-card:nth-child(2)::before { background: linear-gradient(90deg, #e44d26, #f16529); }
+        .cert-card:nth-child(3)::before { background: linear-gradient(90deg, #264de4, #2965f1); }
+        .cert-card:nth-child(4)::before { background: linear-gradient(90deg, #f7df1e, #f0db4f); }
+        .cert-card:nth-child(5)::before { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+        .cert-card:nth-child(6)::before { background: linear-gradient(90deg, #10b981, #34d399); }
+        .cert-card:nth-child(7)::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .cert-card:nth-child(8)::before { background: linear-gradient(90deg, #dc2626, #ef4444); }
+        .cert-badge { width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.8rem; color: white; }
+        .cert-card:nth-child(1) .cert-badge { background: linear-gradient(135deg, #049fd9, #00bceb); }
+        .cert-card:nth-child(2) .cert-badge { background: linear-gradient(135deg, #e44d26, #f16529); }
+        .cert-card:nth-child(3) .cert-badge { background: linear-gradient(135deg, #264de4, #2965f1); }
+        .cert-card:nth-child(4) .cert-badge { background: linear-gradient(135deg, #f7df1e, #f0db4f); color: #333; }
+        .cert-card:nth-child(5) .cert-badge { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+        .cert-card:nth-child(6) .cert-badge { background: linear-gradient(135deg, #10b981, #34d399); }
+        .cert-card:nth-child(7) .cert-badge { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .cert-card:nth-child(8) .cert-badge { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        .cert-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--text-primary); }
+        .cert-card .cert-org { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px; font-weight: 500; }
+        .cert-card .cert-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 15px; }
+        .cert-card .cert-date { display: inline-block; padding: 5px 15px; background: var(--card-bg); border-radius: 50px; font-size: 0.8rem; font-weight: 600; color: var(--primary); }
+
+        .quick-links { padding: 80px 5%; background: var(--light); }
+        .quick-links-container { max-width: 1200px; margin: 0 auto; }
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .link-card { background: var(--card-bg); border-radius: 20px; padding: 35px; text-align: center; transition: all 0.4s ease; text-decoration: none; color: var(--text-primary); box-shadow: var(--shadow-soft); }
+        .link-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .link-card i { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary); }
+        .link-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .link-card p { font-size: 0.9rem; color: var(--text-secondary); }
+        /* Certifications link card special style */
+        .link-card.cert-link i { background: linear-gradient(135deg, #049fd9, #00bceb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 2.8rem; }
+        footer { background: var(--dark); color: white; padding: 40px 5%; text-align: center; }
+        footer p { color: #b2bec3; font-size: 0.95rem; }
+        footer .heart { color: var(--secondary); animation: heartbeat 1.5s infinite; }
+        @keyframes heartbeat { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+        @media (max-width: 768px) {
+            .nav-links { position: fixed; top: 70px; right: -100%; width: 100%; height: calc(100vh - 70px); background: var(--nav-bg); flex-direction: column; align-items: center; justify-content: center; gap: 30px; transition: right 0.4s; }
+            .nav-links.active { right: 0; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .section-header h2 { font-size: 2rem; }
+        }
+    </style>
+    </head>
+<body>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    <nav id="navbar">
+        <div class="logo">Sadia Fatima</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills & Education</a></li>
+            <li><a href="art.html">My Art</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact Me</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">&#9996; Available for Opportunities</div>
+            <h1>Hi, I'm <span>Sadia Fatima</span></h1>
+            <p class="hero-subtitle">Frontend Developer & Creative Designer</p>
+            <p class="hero-desc">I craft beautiful, responsive web experiences with clean code and pixel-perfect design. With a passion for both technology and art, I bring a unique creative perspective to every project I build.</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+                <a href="projects.html" class="btn btn-outline"><i class="fas fa-eye"></i> View My Work</a>
+                <a href="art.html" class="btn btn-youtube"><i class="fas fa-palette"></i> My Art Gallery</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+    </section>
+
+
+    <section class="quick-links">
+        <div class="quick-links-container">
+            <div class="section-header">
+                <h2>Explore My World</h2>
+                <p>Discover more about my skills, art, and projects</p>
+            </div>
+            <div class="links-grid">
+                <a href="about.html" class="link-card">
+                    <i class="fas fa-user"></i>
+                    <h3>About Me</h3>
+                    <p>Learn about my journey, passion, and what drives me</p>
+                </a>
+                <a href="skills.html" class="link-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Skills & Education</h3>
+                    <p>My technical skills, tools, and academic background</p>
+                </a>
+                <a href="art.html" class="link-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>My Art Gallery</h3>
+                    <p>Sketches, mandalas, landscapes, and more</p>
+                </a>
+                <a href="projects.html" class="link-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Projects</h3>
+                    <p>Websites, apps, and creative experiments I've built</p>
+                </a>
+                <a href="contact.html" class="link-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Contact Me</h3>
+                    <p>Let's collaborate and create something amazing</p>
+                </a>
+                <a href="https://youtube.com/@sadiafatima_205.?si=j68amWtOozbjvkA0" target="_blank" class="link-card">
+                    <i class="fab fa-youtube" style="color: #ff0000;"></i>
+                    <h3>YouTube Channel</h3>
+                    <p>Arts by Sadia Fatima — Watch my art come to life</p>
+                </a>
+                <!-- Certifications Link Card -->
+                <a href="#certifications" class="link-card cert-link">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Certifications</h3>
+                    <p>8 Cisco certs: HTML, CSS, JS, Python, Cybersecurity, AI/ML, Modern AI & Defense Analyst</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ===== CERTIFICATIONS SECTION ===== -->
+    <section class="certifications" id="certifications">
+        <div class="certifications-container">
+            <div class="section-header">
+                <h2>My Certifications</h2>
+                <p>Professional credentials from Cisco and leading tech platforms</p>
+            </div>
+            <div class="cert-grid">
+                <!-- Cisco Cybersecurity -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fas fa-shield-halved"></i></div>
+                    <h3>Introduction to Cybersecurity</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Learned fundamental cybersecurity concepts, network security principles, threat identification, and protection strategies.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- HTML -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5 Fundamentals</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Mastered semantic HTML5 structure, forms, accessibility standards, and modern web document architecture.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- CSS -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fab fa-css3-alt"></i></div>
+                    <h3>CSS3 Styling & Layout</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Proficient in Flexbox, Grid, animations, responsive design, and advanced CSS styling techniques.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- JavaScript -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fab fa-js"></i></div>
+                    <h3>JavaScript Programming</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Covered ES6+ features, DOM manipulation, event handling, asynchronous programming, and interactive web development.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- Python -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fab fa-python"></i></div>
+                    <h3>Python Programming</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Built strong foundation in Python syntax, data structures, OOP concepts, and scripting fundamentals.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- AI & Machine Learning -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fas fa-brain"></i></div>
+                    <h3>AI & Machine Learning</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Explored AI fundamentals, machine learning algorithms, neural networks, and real-world AI applications.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- Introduction to Modern AI -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fas fa-robot"></i></div>
+                    <h3>Introduction to Modern AI</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Gained insights into modern AI technologies, generative AI, large language models, and ethical AI practices.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+                <!-- NEW: Cybersecurity Defense Analyst -->
+                <div class="cert-card">
+                    <div class="cert-badge"><i class="fas fa-user-shield"></i></div>
+                    <h3>Cybersecurity Defense Analyst</h3>
+                    <p class="cert-org">Cisco Networking Academy</p>
+                    <p class="cert-desc">Trained in security operations, threat detection, incident response, vulnerability assessment, and defensive cybersecurity strategies.</p>
+                    <span class="cert-date">2026</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with <i class="fas fa-heart heart"></i> by Sadia Fatima &copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme); }
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme); localStorage.setItem('theme', newTheme); updateThemeIcon(newTheme);
+        });
+        function updateThemeIcon(theme) { if (theme === 'dark') { themeIcon.classList.remove('fa-moon'); themeIcon.classList.add('fa-sun'); } else { themeIcon.classList.remove('fa-sun'); themeIcon.classList.add('fa-moon'); } }
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => { if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    </script>
+</body>
+</html>
